@@ -11,7 +11,7 @@ class Brand(models.Model):
         verbose_name_plural = 'Бренды'
 
     def __str__(self):
-        return {self.name}
+        return self.name
 
 
 class Product(models.Model):
