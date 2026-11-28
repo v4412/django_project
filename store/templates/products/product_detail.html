@@ -1,10 +1,128 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Товар - {{ product.brand }} {{ product.name }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Подробная информация об аромате {{ product.name }} в магазине Parfum.">
+    <title>{{ product.name }} — Parfum</title>
+    <link rel="stylesheet" href="{% static 'parfum/css/style.css' %}">
 </head>
 <body>
-    <h1>{{ product.name }}</h1>
+    <header class="site-header">
+        <a class="logo" href="{% url 'parfum:product_list' %}">parfum<span>.</span></a>
+
+        <nav class="main-nav" aria-label="Основная навигация">
+            <a class="nav-link active" href="{% url 'parfum:product_list' %}">Каталог</a>
+            <a class="nav-link" href="{% url 'parfum:product_list' %}#about">О магазине</a>
+        </nav>
+
+        <div class="header-note">Искусство быть собой</div>
+    </header>
+
+    <main class="page-container detail-page">
+        <nav class="breadcrumbs" aria-label="Навигация по сайту">
+            <a href="{% url 'parfum:product_list' %}">Каталог</a>
+            <span aria-hidden="true">/</span>
+            <span>{{ product.name }}</span>
+        </nav>
+
+        <section class="product-detail">
+            <div class="detail-visual">
+                {% if product.image_url %}
+                    <img
+                        class="detail-image"
+                        src="{{ product.image_url }}"
+                        alt="{% if product.brand %}{{ product.brand.name }} — {% endif %}{{ product.name }}"
+                    >
+                {% else %}
+                    <div class="detail-perfume-art" aria-label="Иллюстрация флакона парфюма">
+                        <div class="detail-perfume-cap"></div>
+                        <div class="detail-perfume-neck"></div>
+                        <div class="detail-perfume-bottle">
+                            <span class="detail-bottle-brand">
+                                {% if product.brand %}{{ product.brand.name }}{% else %}PARFUM{% endif %}
+                            </span>
+                            <span class="detail-bottle-name">{{ product.name }}</span>
+                            <span class="detail-bottle-volume">{{ product.volume_ml }} ML</span>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <span class="detail-volume">{{ product.volume_ml }} мл</span>
+            </div>
+
+            <div class="detail-info">
+                <p class="eyebrow">АРОМАТ ИЗ КОЛЛЕКЦИИ PARFUM</p>
+
+                {% if product.brand %}
+                    <p class="detail-brand">{{ product.brand.name }}</p>
+                {% else %}
+                    <p class="detail-brand">Бренд не указан</p>
+                {% endif %}
+
+                <h1 class="detail-title">{{ product.name }}</h1>
+
+                <div class="detail-status">
+                    {% if product.is_available %}
+                        <span class="status-dot status-available"></span>
+                        <span>В наличии</span>
+                    {% else %}
+                        <span class="status-dot status-unavailable"></span>
+                        <span>Нет в наличии</span>
+                    {% endif %}
+                </div>
+
+                <p class="detail-price">{{ product.price|floatformat:0 }} ₽</p>
+
+                <div class="detail-divider"></div>
+
+                <div class="detail-description">
+                    <h2>Описание аромата</h2>
+                    {% if product.description %}
+                        <p>{{ product.description|linebreaksbr }}</p>
+                    {% else %}
+                        <p>Подробное описание этого аромата пока не добавлено.</p>
+                    {% endif %}
+                </div>
+
+                <dl class="detail-properties">
+                    <div>
+                        <dt>Объём</dt>
+                        <dd>{{ product.volume_ml }} мл</dd>
+                    </div>
+                    <div>
+                        <dt>Бренд</dt>
+                        <dd>{% if product.brand %}{{ product.brand.name }}{% else %}Не указан{% endif %}</dd>
+                    </div>
+                    <div>
+                        <dt>Дата добавления</dt>
+                        <dd>{{ product.created_at|date:'d.m.Y' }}</dd>
+                    </div>
+                </dl>
+
+                <a class="back-to-catalog" href="{% url 'parfum:product_list' %}">
+                    <span aria-hidden="true">←</span>
+                    Вернуться в каталог
+                </a>
+            </div>
+        </section>
+
+        {% if product.brand and product.brand.description %}
+            <section class="brand-note">
+                <p class="eyebrow">О БРЕНДЕ</p>
+                <h2>{{ product.brand.name }}</h2>
+                <p>{{ product.brand.description|linebreaksbr }}</p>
+                {% if product.brand.country %}
+                    <span>Страна: {{ product.brand.country }}</span>
+                {% endif %}
+            </section>
+        {% endif %}
+    </main>
+
+    <footer class="site-footer">
+        <a class="logo" href="{% url 'parfum:product_list' %}">parfum<span>.</span></a>
+        <p>Учебный проект интернет-магазина · Django + SQLite</p>
+    </footer>
 </body>
 </html>
