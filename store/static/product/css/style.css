@@ -151,3 +151,296 @@ padding: 10px;
 .filter_date option {
 font-size: 15px;
 }
+
+/* Стили страницы детального просмотра товара.
+   Добавь этот код в конец parfum/static/parfum/css/style.css */
+
+.detail-page {
+    padding-top: 25px;
+    padding-bottom: 65px;
+}
+
+.breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.breadcrumbs a:hover {
+    color: var(--accent-dark);
+}
+
+.breadcrumbs span:last-child {
+    color: var(--ink);
+}
+
+.product-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    gap: clamp(35px, 6vw, 82px);
+    align-items: start;
+}
+
+.detail-visual {
+    min-height: 530px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at 50% 48%, #e7d9c9 0, #f0e9df 48%, #e9e1d6 100%);
+}
+
+.detail-image {
+    width: 100%;
+    height: 530px;
+    display: block;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+.detail-volume {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    padding: 8px 12px;
+    background: #fffdf9e8;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+.detail-perfume-art {
+    width: 100%;
+    min-height: 530px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.detail-perfume-art::before,
+.detail-perfume-art::after {
+    content: '';
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 1px solid #ffffff80;
+    border-radius: 50%;
+}
+
+.detail-perfume-art::after {
+    width: 390px;
+    height: 390px;
+    border-color: #ffffff45;
+}
+
+.detail-perfume-cap {
+    z-index: 1;
+    width: 54px;
+    height: 43px;
+    border-radius: 5px 5px 1px 1px;
+    background: linear-gradient(90deg, #77634f, #d4c2a8, #76614c);
+}
+
+.detail-perfume-neck {
+    z-index: 1;
+    width: 40px;
+    height: 18px;
+    background: #c7b08e;
+}
+
+.detail-perfume-bottle {
+    z-index: 1;
+    width: 190px;
+    min-height: 250px;
+    padding: 30px 17px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    border: 1px solid #bca88e;
+    border-radius: 22px 22px 30px 30px;
+    background: linear-gradient(100deg, #9f795255, #f4e7d3e8 47%, #9b795266);
+    box-shadow: inset 13px 0 18px #fff8, inset -13px 0 18px #755b3b22, 12px 18px 25px #57452b30;
+    text-align: center;
+}
+
+.detail-bottle-brand {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: #63513f;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.detail-bottle-name {
+    max-width: 100%;
+    color: #514333;
+    font: 500 21px/1.25 'Playfair Display', Georgia, serif;
+    overflow-wrap: anywhere;
+}
+
+.detail-bottle-volume {
+    color: #79684f;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.detail-info {
+    padding: 18px 0 10px;
+}
+
+.detail-info .eyebrow {
+    margin-bottom: 25px;
+}
+
+.detail-brand {
+    margin-bottom: 8px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.detail-title {
+    margin-bottom: 17px;
+    font: 500 clamp(34px, 4vw, 52px)/1.12 'Playfair Display', Georgia, serif;
+    letter-spacing: -1px;
+}
+
+.detail-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.status-available { background: #6f9871; }
+.status-unavailable { background: #b65d4b; }
+
+.detail-price {
+    margin-bottom: 25px;
+    font: 600 28px 'DM Sans', Arial, sans-serif;
+}
+
+.detail-divider {
+    height: 1px;
+    margin-bottom: 25px;
+    background: var(--line);
+}
+
+.detail-description h2 {
+    margin-bottom: 10px;
+    font: 500 22px 'Playfair Display', Georgia, serif;
+}
+
+.detail-description p {
+    margin-bottom: 24px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.detail-properties {
+    margin: 0 0 28px;
+    border-top: 1px solid var(--line);
+}
+
+.detail-properties div {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 11px;
+}
+
+.detail-properties dt { color: var(--muted); }
+.detail-properties dd { margin: 0; color: var(--ink); text-align: right; }
+
+.back-to-catalog {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 0 20px;
+    border: 1px solid var(--accent);
+    color: var(--accent-dark);
+    font-size: 11px;
+    font-weight: 700;
+    transition: background .2s, color .2s;
+}
+
+.back-to-catalog:hover {
+    background: var(--accent);
+    color: white;
+}
+
+.back-to-catalog span { font-size: 17px; }
+
+.brand-note {
+    margin-top: 65px;
+    padding: 30px 35px;
+    background: #eee8df;
+}
+
+.brand-note .eyebrow { margin-bottom: 10px; }
+.brand-note h2 {
+    margin-bottom: 9px;
+    font: 500 25px 'Playfair Display', Georgia, serif;
+}
+.brand-note p {
+    max-width: 760px;
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+.brand-note > span {
+    color: var(--accent-dark);
+    font-size: 10px;
+}
+
+@media (max-width: 800px) {
+    .product-detail {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .detail-visual,
+    .detail-perfume-art {
+        min-height: 430px;
+    }
+
+    .detail-image { height: 430px; }
+    .detail-info { padding-top: 10px; }
+    .brand-note { margin-top: 40px; padding: 25px; }
+}
+
+@media (max-width: 480px) {
+    .detail-page { padding-top: 18px; }
+    .detail-visual,
+    .detail-perfume-art { min-height: 340px; }
+    .detail-image { height: 340px; }
+    .detail-perfume-bottle { width: 155px; min-height: 210px; }
+    .detail-title { font-size: 36px; }
+}

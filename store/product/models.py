@@ -39,6 +39,6 @@ class Product(models.Model):
         ordering = ['-date_create']
 
     def __str__(self):
-        return f'{self.name} за {self.price}'
+        return f'{self.name} за {self.price} с id № {self.id}'
 
 

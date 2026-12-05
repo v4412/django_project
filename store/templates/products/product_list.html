@@ -80,7 +80,7 @@
         placeholder="Цена от"
         min="0"
         step="100"
-        value="{{ min_price }}">
+        value="">
 
     <input class="filter_price_field"
         type="number"
@@ -88,17 +88,16 @@
         placeholder="Цена до"
         min="0"
         step="100"
-        value="{{ max_price }}">
-
+    value="">
+>
 
     <select name="date_order" class="filter_date">
 
-    <option value="newest" {% if date_order == 'newest' %} selected {% endif %}>
+    <option value="newest"selected>
         Сначала новые
     </option>
 
-
-    <option value="oldest" {% if date_order == 'oldest' %} selected {% endif %}>
+    <option value="oldest"selected>
         Сначала старые
     </option>
 
@@ -108,7 +107,7 @@
         Применить фильтры
     </button>
 
-        <a href="{% url 'product:home' %}" class="reset-button">
+            <a href="{% url 'product:home' %}" class="reset-button">
         Сбросить
     </a>
 
@@ -141,7 +140,7 @@
                     </div>
                 </div>
             </article>
-              </a>
+            </a>
         {% empty %}
             <div class="empty-state">
                 <span class="empty-mark">✳</span>

@@ -1,25 +1,6 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Подробная информация об аромате {{ product.name }} в магазине Parfum.">
-    <title>{{ product.name }} — Parfum</title>
-    <link rel="stylesheet" href="{% static 'parfum/css/style.css' %}">
-</head>
-<body>
-    <header class="site-header">
-        <a class="logo" href="{% url 'parfum:product_list' %}">parfum<span>.</span></a>
-
-        <nav class="main-nav" aria-label="Основная навигация">
-            <a class="nav-link active" href="{% url 'parfum:product_list' %}">Каталог</a>
-            <a class="nav-link" href="{% url 'parfum:product_list' %}#about">О магазине</a>
-        </nav>
-
-        <div class="header-note">Искусство быть собой</div>
-    </header>
-
+{% block content %}
     <main class="page-container detail-page">
         <nav class="breadcrumbs" aria-label="Навигация по сайту">
             <a href="{% url 'parfum:product_list' %}">Каталог</a>
@@ -44,7 +25,7 @@
                                 {% if product.brand %}{{ product.brand.name }}{% else %}PARFUM{% endif %}
                             </span>
                             <span class="detail-bottle-name">{{ product.name }}</span>
-                            <span class="detail-bottle-volume">{{ product.volume_ml }} ML</span>
+                            <span class="detail-bottle-volume">{{ product.volume }} ML</span>
                         </div>
                     </div>
                 {% endif %}
@@ -119,10 +100,4 @@
             </section>
         {% endif %}
     </main>
-
-    <footer class="site-footer">
-        <a class="logo" href="{% url 'parfum:product_list' %}">parfum<span>.</span></a>
-        <p>Учебный проект интернет-магазина · Django + SQLite</p>
-    </footer>
-</body>
-</html>
+{% endblock %}
