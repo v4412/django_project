@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | Parfum</title>
+</head>
+<body>
+    <main class="auth-page">
+        <section class="auth-card">
+            <a class="auth-logo" href="">Parfum</a>
+
+            <h1>Вход в аккаунт</h1>
+            <p class="auth-description">
+                Введите логин и пароль, чтобы войти в свой аккаунт.
+            </p>
+
+            <form class="auth-form" method="post">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {% for error in form.non_field_errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="form-field">
+                    <label for="id_username">Логин</label>
+                    {{ form.username }}
+
+                    {% for error in form.username.errors %}
+                        <p class="field-errors">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <div class="form-field">
+                    <label for="id_password">Пароль</label>
+                    {{ form.password }}
+
+                    {% for error in form.password.errors %}
+                        <p class="field-errors">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <button class="auth-submit" type="submit">Войти</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>
+                    Ещё нет аккаунта?
+                    <a href="">Зарегистрироваться</a>
+                </p>
+
+                <a class="back-link" href="">
+                    Вернуться в каталог
+                </a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

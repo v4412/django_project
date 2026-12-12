@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация | Parfum</title>
+
+</head>
+<body>
+    <main class="auth-page">
+        <section class="auth-card" aria-labelledby="register-title">
+            <a class="auth-logo" href="">parfum</a>
+
+            <h1 id="register-title">Создание аккаунта</h1>
+            <p class="auth-description">
+                Зарегистрируйтесь, чтобы пользоваться возможностями магазина Parfum.
+            </p>
+
+            <form class="auth-form" method="POST">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-field">
+                    <label for="{{ form.username.id_for_label }}">Логин</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                        <div class="field-errors">{{ form.username.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-field">
+                    <label for="{{ form.email.id_for_label }}">Электронная почта</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                        <div class="field-errors">{{ form.email.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-field">
+                    <label for="{{ form.phone.id_for_label }}">Номер телефона (необязательно)</label>
+                    {{ form.phone }}
+                    {% if form.phone.errors %}
+                        <div class="field-errors">{{ form.phone.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-field">
+                    <label for="{{ form.password1.id_for_label }}">Пароль</label>
+                    {{ form.password1 }}
+                    {% if form.password1.help_text %}
+                        <span class="helptext">{{ form.password1.help_text|safe }}</span>
+                    {% endif %}
+                    {% if form.password1.errors %}
+                        <div class="field-errors">{{ form.password1.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-field">
+                    <label for="{{ form.password2.id_for_label }}">Повторите пароль</label>
+                    {{ form.password2 }}
+                    {% if form.password2.help_text %}
+                        <span class="helptext">{{ form.password2.help_text|safe }}</span>
+                    {% endif %}
+                    {% if form.password2.errors %}
+                        <div class="field-errors">{{ form.password2.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <button class="auth-submit" type="submit">
+                    Зарегистрироваться
+                </button>
+            </form>
+
+            <p class="auth-footer">
+                Уже есть аккаунт?
+                <a href="{% url 'users:login' %}">Войти</a>
+            </p>
+
+            <a class="back-link" href="">
+                ← Вернуться в каталог
+            </a>
+        </section>
+    </main>
+</body>
+</html>
