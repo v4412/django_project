@@ -444,3 +444,151 @@ font-size: 15px;
     .detail-perfume-bottle { width: 155px; min-height: 210px; }
     .detail-title { font-size: 36px; }
 }
+
+/* Стили страницы регистрации. Основная палитра соответствует Parfum. */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px;
+            background: #f7f4ef;
+            box-sizing: border-box;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 460px;
+            padding: 36px;
+            background: #fff;
+            border: 1px solid #e9e2d9;
+            border-radius: 16px;
+            box-shadow: 0 12px 36px rgba(45, 37, 29, 0.08);
+            box-sizing: border-box;
+        }
+
+        .auth-logo {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #302820;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .auth-card h1 {
+            margin: 0 0 8px;
+            color: #302820;
+            font-size: 27px;
+        }
+
+        .auth-description {
+            margin: 0 0 24px;
+            color: #777067;
+            line-height: 1.5;
+        }
+
+        .form-field {
+            margin-bottom: 17px;
+        }
+
+        .auth-form label {
+            display: block;
+            margin-bottom: 7px;
+            color: #40382f;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .auth-form input {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid #dcd4ca;
+            border-radius: 8px;
+            background: #fff;
+            color: #302820;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .auth-form input:focus {
+            outline: 2px solid rgba(128, 99, 70, 0.2);
+            border-color: #806346;
+        }
+
+        .auth-form ul.helptext,
+        .auth-form .helptext {
+            display: block;
+            margin: 7px 0 0;
+            padding-left: 18px;
+            color: #807970;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .field-errors,
+        .form-errors {
+            margin: 7px 0 0;
+            color: #a52e2e;
+            font-size: 13px;
+        }
+
+        .field-errors ul,
+        .form-errors ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .auth-submit {
+            width: 100%;
+            min-height: 46px;
+            margin-top: 5px;
+            border: 0;
+            border-radius: 8px;
+            background: #302820;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .auth-submit:hover {
+            background: #514438;
+        }
+
+        .auth-footer {
+            margin: 22px 0 0;
+            color: #777067;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .auth-footer a,
+        .back-link {
+            color: #806346;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover,
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 520px) {
+            .auth-card {
+                padding: 26px 20px;
+            }
+
+            .auth-card h1 {
+                font-size: 23px;
+            }
+        }

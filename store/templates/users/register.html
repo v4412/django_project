@@ -1,13 +1,6 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Регистрация | Parfum</title>
-
-</head>
-<body>
+{% block content %}
     <main class="auth-page">
         <section class="auth-card" aria-labelledby="register-title">
             <a class="auth-logo" href="">parfum</a>
@@ -44,9 +37,9 @@
 
                 <div class="form-field">
                     <label for="{{ form.phone.id_for_label }}">Номер телефона (необязательно)</label>
-                    {{ form.phone }}
-                    {% if form.phone.errors %}
-                        <div class="field-errors">{{ form.phone.errors }}</div>
+                    {{ form.phone_number }}
+                    {% if form.phone_number.errors %}
+                        <div class="field-errors">{{ form.phone_number.errors }}</div>
                     {% endif %}
                 </div>
 
@@ -79,7 +72,7 @@
 
             <p class="auth-footer">
                 Уже есть аккаунт?
-                <a href="{% url 'users:login' %}">Войти</a>
+                <a href="">Войти</a>
             </p>
 
             <a class="back-link" href="">
@@ -87,5 +80,5 @@
             </a>
         </section>
     </main>
-</body>
-</html>
+
+{% endblock %}
