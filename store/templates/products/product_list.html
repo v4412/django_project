@@ -137,6 +137,7 @@
                     <div class="product-bottom">
                         <span class="product-price">{{ product.price|floatformat:2 }} ₽</span>
                         <span class="product-arrow" aria-hidden="true">↗</span>
+                        <button><a href="{% url 'cart:add_to_cart' product.id %}">Добавить в корзину</a></button>
                     </div>
                 </div>
             </article>

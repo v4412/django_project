@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <main class="cart-page">
+        <div class="cart-page-heading">
+            <div>
+                <p class="cart-eyebrow">ВАШ ВЫБОР</p>
+                <h1>Корзина</h1>
+            </div>
+            <a class="continue-shopping" href="">
+                Продолжить покупки
+            </a>
+        </div>
+
+        {% if cart_items %}
+            <div class="cart-layout">
+                <section class="cart-items" aria-label="Товары в корзине">
+                    {% for item in cart_items %}
+                        <article class="cart-item">
+                            <div class="cart-item-image">
+                                {% if item.product.image %}
+                                    <img
+                                        src="{{ item.product.image.url }}"
+                                        alt="{{ item.product.name }}"
+                                    >
+                                {% else %}
+                                    <div class="cart-no-image">Нет фото</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="cart-item-info">
+                                <h2>{{ item.product.name }}</h2>
+
+                                <p class="cart-item-unit-price">
+                                    {{ item.product.price|floatformat:2 }} ₽ за шт.
+                                </p>
+
+                                <div class="cart-item-controls">
+                                    <form
+                                        class="quantity-form"
+                                        method="post"
+                                        action="{% url 'cart:update_cart' item.product.id%}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <label for="quantity-{{ item.id }}">Количество</label>
+                                        <div class="quantity-controls">
+                                            <input
+                                                id="quantity-{{ item.id }}"
+                                                type="number"
+                                                name="quantity"
+                                                min="0"
+                                                value="{{ item.quantity }}"
+                                                required
+                                            >
+                                            <button type="submit" class="update-button">
+                                                Обновить
+                                            </button>
+                                        </div>
+                                    </form>
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'cart:delete_from_cart' item.id %}"
+                                    >
+                                        {% csrf_token %}
+                                        <button type="submit" class="remove-button">
+                                            Удалить
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </section>
+
+                <aside class="cart-summary">
+                    <h2>Ваш заказ</h2>
+
+                    <div class="cart-summary-row">
+                        <span>Позиций в корзине</span>
+                        <span>{{ cart_items|length }}</span>
+                    </div>
+
+                    <div class="cart-summary-total">
+                        <span>Итого</span>
+                        <strong>{{ total_price|floatformat:2 }} ₽</strong>
+                    </div>
+
+                    <p class="cart-summary-note">
+                        Стоимость рассчитана по текущим ценам товаров.
+                    </p>
+
+                    <button class="checkout-button" type="button" disabled>
+                        Оформление заказа — скоро
+                    </button>
+                </aside>
+            </div>
+        {% else %}
+            <section class="empty-cart">
+                <div class="empty-cart-icon" aria-hidden="true">🛍</div>
+                <h2>В корзине пока пусто</h2>
+                <p>Добавьте понравившиеся товары из каталога, и они появятся здесь.</p>
+                <a class="catalog-button" href="">
+                    Перейти в каталог
+                </a>
+            </section>
+        {% endif %}
+    </main>
+{% endblock %}

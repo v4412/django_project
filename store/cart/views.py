@@ -16,14 +16,34 @@ def add_to_cart(request, product_id):
         cart_product.quantity += 1
         cart_product.save()
 
-    return redirect('cart:cart_detail')
+    return redirect('cart:cart_list')
 
 
 @login_required
 def cart_list(request):
     cart_items = Cart.objects.filter(user=request.user)
 
-    total_price =
-    for item in cart_items:
-        item.product.price * item.quantity
-        item.product.save()   
+    total_price = sum(item.product.price * item.quantity for item in cart_items)
+
+    return render(request, 'carts/cart_detail.html', {'cart_items': cart_items,
+                                                                         'total_price': total_price})
+
+@login_required
+def update_cart(request, product_id):
+        product = get_object_or_404(Cart, user=request.user, id=product_id)
+        quantity = request.POST.get('quantity', 1)
+
+        if product.quantity > 0:
+            product.quantity = quantity
+            product.save()
+        else:
+            product.delete()
+
+        return redirect('cart:cart_list')
+
+
+@login_required
+def delete_from_cart(request, product_id):
+        product = get_object_or_404(Cart, user=request.user, id=product_id)
+        product.delete()
+        return redirect('cart:cart_list')
